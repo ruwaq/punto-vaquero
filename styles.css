@@ -156,16 +156,18 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; }
 .navbar {
     position: fixed;
     top: 0; width: 100%;
-    background: rgba(18, 12, 8, 0.8);
+    background: rgba(18, 12, 8, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 5%;
+    padding: 14px 4%;
     z-index: 1000;
     border-bottom: 1px solid rgba(203,163,101,0.1);
     transition: background 0.3s, box-shadow 0.3s;
+    flex-wrap: nowrap;
+    gap: 16px;
 }
 .navbar.scrolled {
     background: rgba(12, 8, 4, 0.97);
@@ -174,24 +176,29 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; }
 
 .logo-text {
     font-family: var(--font-heading);
-    font-size: 1.45rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: var(--color-gold);
     letter-spacing: 2px;
     text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 .nav-links a:not(.btn-primary) {
     color: var(--color-text-light);
     text-decoration: none;
-    font-size: 0.92rem;
+    font-size: 0.85rem;
     transition: var(--transition);
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
 }
 .nav-links a:not(.btn-primary):hover { color: var(--color-gold); }
 
