@@ -440,7 +440,59 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; }
 .description { color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 18px; flex: 1; line-height: 1.55; }
 .price { font-size: 1.55rem; font-family: var(--font-heading); color: var(--color-gold); margin-bottom: 20px; }
 .price-consult { font-size: 1rem !important; color: var(--color-text-muted) !important; font-style: italic; letter-spacing: 0.3px; }
-.product-actions { margin-top: auto; }
+
+/* Card clickable completa */
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+/* Overlay hover "Consultar →" */
+.card-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(203, 163, 101, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.card-hover-overlay span {
+    background: var(--color-gold);
+    color: var(--color-bg-dark);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.product-card:hover .card-hover-overlay { opacity: 1; }
+
+/* Card agotada */
+.card-out { opacity: 0.6; }
+.out-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.4);
+}
+.out-overlay span {
+    background: rgba(229,57,53,0.9);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
 /* Fade-in animación scroll */
 .fade-in-card { opacity: 0; transform: translateY(22px); transition: opacity 0.5s ease, transform 0.5s ease; }
