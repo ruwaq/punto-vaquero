@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto Vaquero | Moda Western Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar (Glassmorphism) -->
+    <nav class="navbar">
+        <div class="logo-text">PUNTO VAQUERO</div>
+        <div class="nav-links">
+            <a href="#coleccion">Colección</a>
+            <a href="#artesania">Artesanía</a>
+            <a href="#testimonios">Reseñas</a>
+            <a href="https://wa.me/34657681488" target="_blank" class="btn-primary small"><span class="wa-icon">📱</span> Contactar</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="background-image: linear-gradient(rgba(26, 18, 11, 0.6), rgba(26, 18, 11, 0.9)), url('assets/hero.png');">
+        <div class="hero-content">
+            <img src="assets/logo.jpeg" alt="Punto Vaquero Logo" class="hero-logo">
+            <h1>El Auténtico Estilo Western</h1>
+            <p>Importación directa desde el corazón de México. Botas de piel exótica y moda cowboy premium para Europa.</p>
+            <div class="hero-buttons">
+                <a href="#coleccion" class="btn-primary">Ver Catálogo</a>
+                <a href="#artesania" class="btn-secondary">Nuestra Historia</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Visual Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="category-grid luxury-grid">
+                <!-- Botas Vaqueras: foto real del stock -->
+                <a href="#coleccion" onclick="filterProducts('botas')" class="category-banner" style="background-image: linear-gradient(to top, rgba(18, 12, 8, 0.95) 0%, rgba(18, 12, 8, 0.1) 60%), url('assets/bota_dubai.jpeg');">
+                    <div class="banner-content">
+                        <h3>Botas Vaqueras</h3>
+                        <span class="btn-text">Descubrir</span>
+                    </div>
+                </a>
+
+                <!-- Sombreros Cowboy: foto real del stock -->
+                <a href="#coleccion" onclick="filterProducts('sombreros')" class="category-banner" style="background-image: linear-gradient(to top, rgba(18, 12, 8, 0.95) 0%, rgba(18, 12, 8, 0.1) 60%), url('assets/sombrero_bongora_r8.jpeg');">
+                    <div class="banner-content">
+                        <h3>Sombreros Cowboy</h3>
+                        <span class="btn-text">Descubrir</span>
+                    </div>
+                </a>
+
+                <!-- Denim Western: foto real pantalones -->
+                <a href="#coleccion" onclick="filterProducts('ropa')" class="category-banner" style="background-image: linear-gradient(to top, rgba(18, 12, 8, 0.95) 0%, rgba(18, 12, 8, 0.1) 60%), url('assets/pantalones_mujer.jpeg');">
+                    <div class="banner-content">
+                        <h3>Denim Western</h3>
+                        <span class="btn-text">Descubrir</span>
+                    </div>
+                </a>
+
+                <!-- Cinturones de Piel: foto real del stock -->
+                <a href="#coleccion" onclick="filterProducts('accesorios')" class="category-banner" style="background-image: linear-gradient(to top, rgba(18, 12, 8, 0.95) 0%, rgba(18, 12, 8, 0.1) 60%), url('assets/correas.jpeg');">
+                    <div class="banner-content">
+                        <h3>Cinturones de Piel</h3>
+                        <span class="btn-text">Descubrir</span>
+                    </div>
+                </a>
+
+                <!-- Chaquetas Ranch: bota sassy como representación fashion -->
+                <a href="#coleccion" onclick="filterProducts('botas')" class="category-banner" style="background-image: linear-gradient(to top, rgba(18, 12, 8, 0.95) 0%, rgba(18, 12, 8, 0.1) 60%), url('assets/bota_sassy.jpeg');">
+                    <div class="banner-content">
+                        <h3>Moda Western</h3>
+                        <span class="btn-text">Descubrir</span>
+                    </div>
+                </a>
+
+                <!-- Accesorios Cowboy: carteras y accesorios reales -->
+                <a href="#coleccion" onclick="filterProducts('accesorios')" class="category-banner" style="background-image: linear-gradient(to top, rgba(18, 12, 8, 0.95) 0%, rgba(18, 12, 8, 0.1) 60%), url('assets/carteras.jpeg');">
+                    <div class="banner-content">
+                        <h3>Accesorios Cowboy</h3>
+                        <span class="btn-text">Descubrir</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship Section -->
+    <section id="artesania" class="craftsmanship-section">
+        <div class="container">
+            <div class="craft-content">
+                <div class="craft-text">
+                    <h2>Nuestra Esencia</h2>
+                    <p>En Punto Vaquero seleccionamos botas, sombreros y ropa western fabricados por artesanos de México y Estados Unidos, donde el estilo cowboy no es una moda: es una forma de vida.</p>
+                    <p>Pieles premium, acabados reales y diseño western moderno para quienes buscan autenticidad de verdad.</p>
+                    <div class="craft-features">
+                        <div class="feature">
+                            <span class="feature-icon">✨</span>
+                            <h4>Piel 100% Genuina</h4>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🔨</span>
+                            <h4>Cosido a Mano</h4>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">✈️</span>
+                            <h4>Stock en España</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="craft-image">
+                    <img src="assets/boot.png" alt="Artesanía Mexicana">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Catalogue -->
+    <section id="coleccion" class="collection-section">
+        <div class="container">
+            <h2 class="section-title">Nuestro Catálogo</h2>
+
+            <!-- Filtros por categoría -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+                <button class="filter-btn" onclick="filterProducts('botas')">🥾 Botas</button>
+                <button class="filter-btn" onclick="filterProducts('sombreros')">🤠 Sombreros</button>
+                <button class="filter-btn" onclick="filterProducts('gorras')">🧢 Gorras</button>
+                <button class="filter-btn" onclick="filterProducts('accesorios')">👜 Accesorios</button>
+                <button class="filter-btn" onclick="filterProducts('ropa')">👖 Ropa</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+
+                <!-- BOTAS HOMBRE -->
+                <div class="product-card" data-cat="botas">
+                    <div class="product-image-container">
+                        <img src="assets/bota_dubai.jpeg" alt="Bota Hombre Dubái">
+                        <span class="badge">Novedad</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Botas · Hombre</span>
+                        <h3>Bota Hombre Dubái</h3>
+                        <p class="description">Piel genuina, diseño exclusivo y horma texana tradicional.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Bota%20Hombre%20Dub%C3%A1i.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="botas">
+                    <div class="product-image-container">
+                        <img src="assets/bota_bulldog.jpeg" alt="Bota Hombre Bulldog">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Botas · Hombre</span>
+                        <h3>Bota Hombre Bulldog</h3>
+                        <p class="description">Resistencia y carácter. Piel de primera, estilo ranch clásico.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Bota%20Hombre%20Bulldog.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTAS MUJER -->
+                <div class="product-card" data-cat="botas">
+                    <div class="product-image-container">
+                        <img src="assets/bota_sassy.jpeg" alt="Bota Mujer Sassy">
+                        <span class="badge">Top Ventas</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Botas · Mujer</span>
+                        <h3>Bota Mujer Sassy</h3>
+                        <p class="description">Western moderno con estilo. Acabados impecables y piel premium.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Bota%20Mujer%20Sassy.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="botas">
+                    <div class="product-image-container">
+                        <img src="assets/bota_cristal_negra.jpeg" alt="Bota Mujer Cristal Negra">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Botas · Mujer</span>
+                        <h3>Bota Mujer Cristal Negra</h3>
+                        <p class="description">Elegancia nocturna western. Detalles únicos y piel de calidad.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Bota%20Mujer%20Cristal%20Negra.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="botas">
+                    <div class="product-image-container">
+                        <img src="assets/bota_madame.jpeg" alt="Bota Mujer Madame">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Botas · Mujer</span>
+                        <h3>Bota Mujer Madame</h3>
+                        <p class="description">Sofisticación y autenticidad en un diseño único.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Bota%20Mujer%20Madame.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="botas">
+                    <div class="product-image-container">
+                        <img src="assets/bota_opera.jpeg" alt="Bota Modelo Opera">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Botas · Mujer</span>
+                        <h3>Bota Modelo Opera</h3>
+                        <p class="description">Estilo delicado con alma western. Perfecta para cualquier ocasión.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Bota%20Modelo%20Opera.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOMBREROS -->
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_oklahoma.jpeg" alt="Sombrero Oklahoma">
+                        <span class="badge">Novedad</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero Oklahoma</h3>
+                        <p class="description">Fieltro premium, estilo cowboy auténtico. Fabricado por artesanos.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%20Oklahoma.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_bongora.jpeg" alt="Sombrero Bongora">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero Bongora</h3>
+                        <p class="description">Ala ancha y carácter. Un clásico western en su máxima expresión.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%20Bongora.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_bongora_r8.jpeg" alt="Sombrero Bongora R-8">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero Bongora R-8</h3>
+                        <p class="description">Edición especial R-8. Fieltro de alta calidad y acabado fino.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%20Bongora%20R-8.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_cheyenne_300x.jpeg" alt="Sombrero 300X Cheyenne">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero 300X Cheyenne</h3>
+                        <p class="description">Calidad 300X, el estándar premium del sombrero western.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%20300X%20Cheyenne.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_zacatecas_1000x.jpeg" alt="Sombrero 1000X Zacatecas">
+                        <span class="badge">Exclusivo</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero 1000X Zacatecas</h3>
+                        <p class="description">La máxima calidad. Calificación 1000X, colección exclusiva.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%201000X%20Zacatecas.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_roper_marron.jpeg" alt="Sombrero Roper Marrón">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero Roper Marrón</h3>
+                        <p class="description">Clásico Roper en tono marrón. Perfecto para el día a día.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%20Roper%20Marr%C3%B3n.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_roper_negro.jpeg" alt="Sombrero Roper Negro">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Sombrero Roper Negro</h3>
+                        <p class="description">Elegancia oscura. El Roper negro, un icono del estilo cowboy.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20el%20Sombrero%20Roper%20Negro.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="sombreros">
+                    <div class="product-image-container">
+                        <img src="assets/sombrero_texana_mm.jpeg" alt="Sombrero Texana Double MM">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Sombrero</span>
+                        <h3>Texana Double MM</h3>
+                        <p class="description">Sombrero texano de doble uso, elegante y resistente.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesa%20la%20Texana%20Double%20MM.%20%C2%BFTen%C3%A9is%20disponibilidad%20y%20tallas?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GORRAS -->
+                <div class="product-card" data-cat="gorras">
+                    <div class="product-image-container">
+                        <img src="assets/gorras_1.jpeg" alt="Gorras Western">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Gorras</span>
+                        <h3>Gorras Western</h3>
+                        <p class="description">Diseños western modernos. Varios modelos y colores disponibles.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesan%20las%20gorras%20western.%20%C2%BFQu%C3%A9%20modelos%20y%20colores%20ten%C3%A9is?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACCESORIOS -->
+                <div class="product-card" data-cat="accesorios">
+                    <div class="product-image-container">
+                        <img src="assets/correas.jpeg" alt="Correas Western">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Accesorios · Cinturones</span>
+                        <h3>Cinturones Western</h3>
+                        <p class="description">Cuero genuino con hebillas artesanales. El complemento perfecto.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesan%20los%20cinturones%20western.%20%C2%BFQu%C3%A9%20modelos%20y%20tallas%20ten%C3%A9is?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="accesorios">
+                    <div class="product-image-container">
+                        <img src="assets/correas_mujer.jpeg" alt="Cinturones Mujer">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Accesorios · Cinturones Mujer</span>
+                        <h3>Cinturones Mujer</h3>
+                        <p class="description">Diseños femeninos en cuero genuino con detalles western.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesan%20los%20cinturones%20de%20mujer.%20%C2%BFQu%C3%A9%20modelos%20y%20tallas%20ten%C3%A9is?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="accesorios">
+                    <div class="product-image-container">
+                        <img src="assets/carteras.jpeg" alt="Carteras de Piel">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Accesorios · Carteras</span>
+                        <h3>Carteras de Piel</h3>
+                        <p class="description">Carteras artesanales en cuero genuino con estilo western.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesan%20las%20carteras%20de%20piel.%20%C2%BFQu%C3%A9%20modelos%20ten%C3%A9is?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-cat="accesorios">
+                    <div class="product-image-container">
+                        <img src="assets/vasitos_chupitos.jpeg" alt="Vasitos Chupitos Western">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Accesorios · Decoración</span>
+                        <h3>Vasitos Chupitos Western</h3>
+                        <p class="description">El detalle perfecto para un regalo o decoración con estilo cowboy.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesan%20los%20vasitos%20chupitos%20western.%20%C2%BFTen%C3%A9is%20disponibilidad?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROPA -->
+                <div class="product-card" data-cat="ropa">
+                    <div class="product-image-container">
+                        <img src="assets/pantalones_mujer.jpeg" alt="Pantalones Mujer Western">
+                    </div>
+                    <div class="product-info">
+                        <span class="cat-tag">Ropa · Mujer</span>
+                        <h3>Pantalones Mujer Western</h3>
+                        <p class="description">Corte moderno con diseño western. Comodidad y estilo en uno.</p>
+                        <p class="price">Consultar precio</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/34657681488?text=Hola,%20me%20interesan%20los%20pantalones%20de%20mujer%20western.%20%C2%BFQu%C3%A9%20tallas%20y%20modelos%20ten%C3%A9is?" target="_blank" class="btn-primary full-width">Pedir por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+    function filterProducts(cat) {
+        const cards = document.querySelectorAll('.product-card');
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        cards.forEach(card => {
+            if (cat === 'todos' || card.dataset.cat === cat) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+    </script>
+
+    <!-- Trust / Testimonials -->
+    <section id="testimonios" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Confianza Punto Vaquero</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review">"Increíble calidad. Llevaba años buscando unas botas auténticas en Madrid y por fin las encontré. El trato por WhatsApp fue de 10."</p>
+                    <p class="customer">- Carlos M. (Instagram)</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review">"La piel es espectacular y huelen a cuero de verdad. Envío rapidísimo en 24h. Repetiré sin duda para comprar el sombrero."</p>
+                    <p class="customer">- Javier R.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review">"Me asesoraron perfectamente con la talla a través de WhatsApp. Botas de nivel premium."</p>
+                    <p class="customer">- Miguel A. (TikTok)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/34657681488" target="_blank" class="floating-whatsapp">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.815-1.161.859-.315.043-.61.087-1.921-.453-1.579-.652-2.584-2.261-2.66-2.361-.077-.101-.637-.847-.637-1.614 0-.767.4-1.144.538-1.289.138-.145.302-.181.402-.181.101 0 .202.004.288.004.086 0 .209-.033.328.253.12.287.411 1.002.448 1.077.037.075.061.162.013.257-.048.095-.072.152-.144.238-.072.086-.151.189-.215.263-.072.083-.148.175-.062.324.086.149.384.634.825 1.03.568.508 1.042.665 1.192.738.149.072.237.062.324-.035.086-.097.375-.436.476-.585.101-.149.201-.124.337-.075.136.049.866.408 1.015.482.149.075.249.112.285.174.037.062.037.359-.124.812z"/>
+        </svg>
+        <span>Pedir por WhatsApp</span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Punto Vaquero</h3>
+                    <p>Estilo Cowboy, Campero y Llanero importado para Europa.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Redes Sociales</h4>
+                    <a href="https://www.tiktok.com/@puntovaquero.es?lang=es" target="_blank">TikTok</a>
+                    <a href="https://www.instagram.com/puntovaquero.es" target="_blank">Instagram</a>
+                    <a href="https://www.facebook.com/puntovaquero.es/" target="_blank">Facebook</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <p>Madrid, España</p>
+                    <p>info@puntovaquero.com<br>madeling@puntovaquero.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Punto Vaquero. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
