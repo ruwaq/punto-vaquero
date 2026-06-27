@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda | Botas Vaqueras y Moda Western · Punto Vaquero</title>
+    <meta name="description" content="Catálogo completo de botas vaqueras, sombreros cowboy, accesorios y ropa western. Importación directa desde México. Stock en España.">
+    <link rel="canonical" href="https://www.puntovaquero.com/tienda.html">
+    <meta property="og:title" content="Tienda · Punto Vaquero">
+    <meta property="og:description" content="Catálogo completo de moda western premium. Botas, sombreros, accesorios.">
+    <meta property="og:image" content="https://www.puntovaquero.com/assets/hero.png">
+    <script src="config.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .store-hero {
+            padding: 140px 0 60px;
+            background: linear-gradient(180deg, rgba(18,12,8,1) 0%, rgba(30,21,15,0.95) 100%);
+            border-bottom: 1px solid var(--color-wood);
+            text-align: center;
+        }
+        .store-hero h1 { font-size: clamp(2rem,5vw,3rem); color: var(--color-gold); margin-bottom: 12px; }
+        .store-hero p  { color: var(--color-text-muted); font-size: 1rem; max-width: 520px; margin: 0 auto 28px; }
+        .store-hero .wa-link-inline {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--color-whatsapp); color: #fff;
+            padding: 10px 22px; border-radius: 30px;
+            text-decoration: none; font-size: 0.9rem; font-weight: 600;
+            transition: opacity .2s;
+        }
+        .store-hero .wa-link-inline:hover { opacity: .88; }
+        .store-section { padding: 60px 0 100px; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .results-count { text-align: center; color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 32px; }
+    </style>
+</head>
+<body>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Aviso de cookies">
+    <p>🍪 Usamos cookies propias para mejorar tu experiencia. <a href="legal.html#cookies">Política de cookies</a></p>
+    <button id="acceptCookies" class="btn-primary small">Aceptar</button>
+</div>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="logo-text">PUNTO VAQUERO</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks" role="navigation">
+        <a href="tienda.html" onclick="closeMenu()" style="color:var(--color-gold)">Tienda</a>
+        <a href="tallas.html" onclick="closeMenu()">Tallas</a>
+        <a href="mayoristas.html" onclick="closeMenu()">Mayoristas</a>
+        <a href="index.html#testimonios" onclick="closeMenu()">Reseñas</a>
+        <a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="btn-primary small" onclick="closeMenu()">
+            <span aria-hidden="true">📱</span> Contactar
+        </a>
+    </div>
+</nav>
+
+<div class="store-hero">
+    <div class="container">
+        <h1>Catálogo Completo</h1>
+        <p>Botas, sombreros, gorras, cinturones y más. Todo importado directamente desde México con stock en España.</p>
+        <a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="wa-link-inline">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.815-1.161.859-.315.043-.61.087-1.921-.453-1.579-.652-2.584-2.261-2.66-2.361-.077-.101-.637-.847-.637-1.614 0-.767.4-1.144.538-1.289.138-.145.302-.181.402-.181.101 0 .202.004.288.004.086 0 .209-.033.328.253.12.287.411 1.002.448 1.077.037.075.061.162.013.257-.048.095-.072.152-.144.238-.072.086-.151.189-.215.263-.072.083-.148.175-.062.324.086.149.384.634.825 1.03.568.508 1.042.665 1.192.738.149.072.237.062.324-.035.086-.097.375-.436.476-.585.101-.149.201-.124.337-.075.136.049.866.408 1.015.482.149.075.249.112.285.174.037.062.037.359-.124.812z"/></svg>
+            ¿Dudas? Escríbenos
+        </a>
+    </div>
+</div>
+
+<main class="store-section">
+    <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filtrar por categoría">
+            <button class="filter-btn active" onclick="filterProducts('todos',this)">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('botas',this)">🥾 Botas</button>
+            <button class="filter-btn" onclick="filterProducts('sombreros',this)">🤠 Sombreros</button>
+            <button class="filter-btn" onclick="filterProducts('gorras',this)">🧢 Gorras</button>
+            <button class="filter-btn" onclick="filterProducts('accesorios',this)">👜 Accesorios</button>
+            <button class="filter-btn" onclick="filterProducts('ropa',this)">👖 Ropa</button>
+        </div>
+        <p class="results-count" id="resultsCount"></p>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </div>
+</main>
+
+<a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.815-1.161.859-.315.043-.61.087-1.921-.453-1.579-.652-2.584-2.261-2.66-2.361-.077-.101-.637-.847-.637-1.614 0-.767.4-1.144.538-1.289.138-.145.302-.181.402-.181.101 0 .202.004.288.004.086 0 .209-.033.328.253.12.287.411 1.002.448 1.077.037.075.061.162.013.257-.048.095-.072.152-.144.238-.072.086-.151.189-.215.263-.072.083-.148.175-.062.324.086.149.384.634.825 1.03.568.508 1.042.665 1.192.738.149.072.237.062.324-.035.086-.097.375-.436.476-.585.101-.149.201-.124.337-.075.136.049.866.408 1.015.482.149.075.249.112.285.174.037.062.037.359-.124.812z"/></svg>
+    <span>WhatsApp</span>
+</a>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Punto Vaquero</h3>
+                <p>Moda western auténtica importada desde México. Stock permanente en España.</p>
+                <div class="footer-social">
+                    <a href="https://www.tiktok.com/@puntovaquero.es" target="_blank" rel="noopener">🎵 TikTok</a>
+                    <a href="https://www.instagram.com/puntovaquero.es" target="_blank" rel="noopener">📸 Instagram</a>
+                    <a href="https://www.facebook.com/puntovaquero.es/" target="_blank" rel="noopener">👍 Facebook</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <a href="index.html">Inicio</a>
+                <a href="tallas.html">Guía de tallas</a>
+                <a href="mayoristas.html">Mayoristas</a>
+                <a href="index.html#testimonios">Reseñas</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contacto</h4>
+                <p>Madrid, España</p>
+                <p><a href="mailto:info@puntovaquero.com">info@puntovaquero.com</a></p>
+                <p><a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="wa-link">+34 657 681 488</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Punto Vaquero. Todos los derechos reservados.</p>
+            <div class="footer-legal-links">
+                <a href="legal.html#aviso">Aviso Legal</a><span>·</span>
+                <a href="legal.html#privacidad">Privacidad</a><span>·</span>
+                <a href="legal.html#cookies">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+const WA = '34657681488';
+const STOCK_MAP = {
+    in:  { cls:'stock-in',  label:'✅ En Stock' },
+    low: { cls:'stock-low', label:'⚠️ Últimas' },
+    out: { cls:'stock-out', label:'❌ Agotado' },
+};
+const PRODUCTS = [
+    { id:'bota-dubai',       name:'Bota Hombre Dubái',          cat:'botas',      tag:'Botas · Hombre',           img:'assets/bota_dubai.jpeg',            desc:'Piel genuina, diseño exclusivo y horma texana tradicional.',                price:null, stock:'in',  badge:'Novedad'   },
+    { id:'bota-bulldog',     name:'Bota Hombre Bulldog',        cat:'botas',      tag:'Botas · Hombre',           img:'assets/bota_bulldog.jpeg',          desc:'Robustez y carácter. La bota más resistente de la colección.',              price:null, stock:'in',  badge:null        },
+    { id:'bota-sassy',       name:'Bota Mujer Sassy',           cat:'botas',      tag:'Botas · Mujer',            img:'assets/bota_sassy.jpeg',            desc:'Western moderno con estilo. Acabados impecables y piel premium.',           price:null, stock:'in',  badge:'Top Ventas'},
+    { id:'bota-cristal',     name:'Bota Mujer Cristal Negra',   cat:'botas',      tag:'Botas · Mujer',            img:'assets/bota_cristal_negra.jpeg',    desc:'Elegancia nocturna western. Detalles únicos y piel de calidad.',           price:null, stock:'in',  badge:null        },
+    { id:'bota-madame',      name:'Bota Mujer Madame',          cat:'botas',      tag:'Botas · Mujer',            img:'assets/bota_madame.jpeg',           desc:'Sofisticación y autenticidad en un diseño único.',                         price:null, stock:'in',  badge:null        },
+    { id:'bota-opera',       name:'Bota Modelo Opera',          cat:'botas',      tag:'Botas · Mujer',            img:'assets/bota_opera.jpeg',            desc:'Estilo delicado con alma western. Perfecta para cualquier ocasión.',        price:null, stock:'in',  badge:null        },
+    { id:'s-oklahoma',       name:'Sombrero Oklahoma',          cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_oklahoma.jpeg',     desc:'Fieltro premium, estilo cowboy auténtico. Fabricado por artesanos.',        price:null, stock:'in',  badge:'Novedad'   },
+    { id:'s-bongora',        name:'Sombrero Bongora',           cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_bongora.jpeg',      desc:'Ala ancha y carácter. Un clásico western en su máxima expresión.',         price:null, stock:'in',  badge:null        },
+    { id:'s-bongora-r8',     name:'Sombrero Bongora R-8',       cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_bongora_r8.jpeg',   desc:'Edición especial R-8. Fieltro de alta calidad y acabado fino.',            price:null, stock:'in',  badge:null        },
+    { id:'s-cheyenne',       name:'Sombrero 300X Cheyenne',     cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_cheyenne_300x.jpeg',desc:'Calidad 300X, el estándar premium del sombrero western.',                  price:null, stock:'in',  badge:null        },
+    { id:'s-zacatecas',      name:'Sombrero 1000X Zacatecas',   cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_zacatecas_1000x.jpeg',desc:'La máxima calidad. Calificación 1000X, colección exclusiva.',           price:null, stock:'in',  badge:'Exclusivo' },
+    { id:'s-roper-marron',   name:'Sombrero Roper Marrón',      cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_roper_marron.jpeg', desc:'Clásico Roper en tono marrón. Perfecto para el día a día.',               price:null, stock:'in',  badge:null        },
+    { id:'s-roper-negro',    name:'Sombrero Roper Negro',       cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_roper_negro.jpeg',  desc:'Elegancia oscura. El Roper negro, un icono del estilo cowboy.',           price:null, stock:'in',  badge:null        },
+    { id:'s-texana-mm',      name:'Texana Double MM',           cat:'sombreros',  tag:'Sombrero',                 img:'assets/sombrero_texana_mm.jpeg',    desc:'Sombrero texano de doble uso, elegante y resistente.',                    price:null, stock:'in',  badge:null        },
+    { id:'gorras',           name:'Gorras Western',             cat:'gorras',     tag:'Gorras',                   img:'assets/gorras_1.jpeg',              desc:'Diseños western modernos. Varios modelos y colores disponibles.',          price:null, stock:'in',  badge:null        },
+    { id:'cinturon',         name:'Cinturones Western',         cat:'accesorios', tag:'Accesorios · Cinturones',  img:'assets/correas.jpeg',               desc:'Cuero genuino con hebillas artesanales. El complemento perfecto.',         price:null, stock:'in',  badge:null        },
+    { id:'cinturon-mujer',   name:'Cinturones Mujer',           cat:'accesorios', tag:'Accesorios · Cinturones',  img:'assets/correas_mujer.jpeg',         desc:'Diseños femeninos en cuero genuino con detalles western.',                price:null, stock:'in',  badge:null        },
+    { id:'carteras',         name:'Carteras de Piel',           cat:'accesorios', tag:'Accesorios · Carteras',    img:'assets/carteras.jpeg',              desc:'Carteras artesanales en cuero genuino con estilo western.',               price:null, stock:'in',  badge:null        },
+    { id:'vasitos',          name:'Vasitos Chupitos Western',   cat:'accesorios', tag:'Accesorios · Decoración',  img:'assets/vasitos_chupitos.jpeg',      desc:'El detalle perfecto para un regalo o decoración con estilo cowboy.',      price:null, stock:'in',  badge:null        },
+    { id:'pantalones-mujer', name:'Pantalones Mujer Western',   cat:'ropa',       tag:'Ropa · Mujer',             img:'assets/pantalones_mujer.jpeg',      desc:'Corte moderno con diseño western. Comodidad y estilo en uno.',            price:null, stock:'in',  badge:null        },
+];
+
+// Aplicar config.js
+if (window.STOCK_CONFIG) {
+    PRODUCTS.forEach(p => {
+        const c = window.STOCK_CONFIG[p.id];
+        if (c) { if (c.price !== undefined) p.price = c.price; if (c.stock !== undefined) p.stock = c.stock; }
+    });
+}
+
+function buildCard(p) {
+    const s     = STOCK_MAP[p.stock] || STOCK_MAP.in;
+    const price = p.price ? `<p class="price">${p.price}€</p>` : `<p class="price price-consult">Consultar precio</p>`;
+    const badge = p.badge ? `<span class="badge">${p.badge}</span>` : '';
+    const waMsg = encodeURIComponent(`Hola! Me interesa ${p.name}. ¿Tenéis disponibilidad y tallas?`);
+    const waUrl = p.stock !== 'out' ? `https://wa.me/${WA}?text=${waMsg}` : null;
+    const wrap  = waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="card-link">` : `<div class="card-link" style="cursor:default">`;
+    const wrapE = waUrl ? `</a>` : `</div>`;
+    const outOverlay = p.stock === 'out' ? `<div class="out-overlay"><span>Sin stock</span></div>` : '';
+    const hoverOverlay = waUrl ? `<div class="card-hover-overlay"><span>Consultar →</span></div>` : '';
+    return `
+<article class="product-card fade-in${p.stock==='out'?' card-out':''}" data-cat="${p.cat}" id="p-${p.id}">
+    ${wrap}
+        <div class="product-image-container">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" width="400" height="380">
+            ${badge}
+            <span class="stock-badge ${s.cls}">${s.label}</span>
+            ${outOverlay}
+            ${hoverOverlay}
+        </div>
+        <div class="product-info">
+            <span class="cat-tag">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <p class="description">${p.desc}</p>
+            ${price}
+        </div>
+    ${wrapE}
+</article>`;
+}
+
+function renderProducts(cat) {
+    const list = (!cat || cat === 'todos') ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+    document.getElementById('productGrid').innerHTML = list.map(buildCard).join('');
+    document.getElementById('resultsCount').textContent = `${list.length} producto${list.length !== 1 ? 's' : ''}`;
+    initFade();
+}
+
+function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderProducts(cat);
+}
+
+function initFade() {
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => io.observe(el));
+}
+
+renderProducts('todos');
+
+// Navbar
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMenu() {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+}
+document.addEventListener('click', e => { if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+// Cookie banner
+(function() {
+    const banner = document.getElementById('cookieBanner');
+    const btn    = document.getElementById('acceptCookies');
+    if (!banner || !btn) return;
+    if (!localStorage.getItem('pv_cookies_ok')) banner.classList.add('visible');
+    btn.addEventListener('click', () => { localStorage.setItem('pv_cookies_ok','1'); banner.classList.remove('visible'); });
+})();
+</script>
+</body>
+</html>
