@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayoristas y Distribuidores | Punto Vaquero</title>
+    <meta name="description" content="Condiciones especiales para tiendas, distribuidores y mayoristas de moda western en Europa. Contacta directamente por WhatsApp.">
+    <link rel="canonical" href="https://www.puntovaquero.com/mayoristas.html">
+    <script src="config.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .b2b-hero {
+            padding: 140px 0 70px;
+            background: linear-gradient(160deg, #0d0805 0%, #1e150f 100%);
+            border-bottom: 1px solid var(--color-wood);
+            text-align: center;
+        }
+        .b2b-hero .section-eyebrow { margin-bottom: 16px; }
+        .b2b-hero h1 { font-size: clamp(2rem,5vw,3rem); color: var(--color-text-light); margin-bottom: 16px; line-height: 1.15; }
+        .b2b-hero h1 em { color: var(--color-gold); font-style: normal; }
+        .b2b-hero p { color: var(--color-text-muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+        .b2b-body { padding: 80px 0 100px; }
+
+        /* Beneficios grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        .benefit-card {
+            background: var(--color-bg-panel);
+            border: 1px solid var(--color-wood);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: border-color .3s, transform .3s;
+        }
+        .benefit-card:hover { border-color: rgba(203,163,101,.4); transform: translateY(-3px); }
+        .benefit-card .icon { font-size: 1.8rem; flex-shrink: 0; }
+        .benefit-card h3 { font-size: 1rem; color: var(--color-text-light); margin-bottom: 6px; font-family: var(--font-body); font-weight: 600; }
+        .benefit-card p  { color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+
+        /* CTA principal WhatsApp */
+        .wa-b2b-box {
+            background: linear-gradient(135deg, #0d0805, #1e150f);
+            border: 1px solid rgba(203,163,101,.3);
+            border-radius: var(--radius-lg);
+            padding: 56px 48px;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .wa-b2b-box h2 { font-size: 1.9rem; color: var(--color-text-light); margin-bottom: 12px; }
+        .wa-b2b-box p  { color: var(--color-text-muted); max-width: 480px; margin: 0 auto 32px; font-size: 1rem; line-height: 1.7; }
+        .wa-main-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--color-whatsapp);
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 6px 28px rgba(37,211,102,.35);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .wa-main-btn:hover { transform: scale(1.04); box-shadow: 0 8px 36px rgba(37,211,102,.5); }
+        .wa-note { margin-top: 18px; color: var(--color-text-muted); font-size: 0.83rem; }
+
+        /* Mensaje de WhatsApp de ejemplo */
+        .wa-preview {
+            background: var(--color-bg-panel);
+            border: 1px solid var(--color-wood);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            margin-bottom: 60px;
+        }
+        .wa-preview h3 { color: var(--color-gold); margin-bottom: 16px; font-size: 1rem; font-family: var(--font-body); }
+        .wa-preview-msgs { display: flex; flex-direction: column; gap: 10px; }
+        .wa-msg {
+            background: rgba(37,211,102,.1);
+            border: 1px solid rgba(37,211,102,.2);
+            border-radius: 12px 12px 12px 2px;
+            padding: 12px 16px;
+            max-width: 80%;
+            font-size: 0.88rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
+        .wa-msg.sent {
+            background: rgba(203,163,101,.12);
+            border-color: rgba(203,163,101,.2);
+            border-radius: 12px 12px 2px 12px;
+            align-self: flex-end;
+        }
+        .wa-msg-label { font-size: 0.72rem; color: var(--color-text-muted); margin-top: 4px; }
+
+        /* Proceso */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            position: relative;
+            margin-bottom: 60px;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: var(--color-wood);
+        }
+        .step {
+            text-align: center;
+            padding: 0 12px;
+            position: relative;
+        }
+        .step-num {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: var(--color-bg-dark);
+            border: 2px solid var(--color-gold);
+            color: var(--color-gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .step h4 { font-size: 0.9rem; color: var(--color-text-light); margin-bottom: 6px; font-family: var(--font-body); }
+        .step p  { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.5; }
+
+        @media(max-width:900px) {
+            .benefits-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr 1fr; gap: 28px; }
+            .process-steps::before { display: none; }
+            .wa-b2b-box { padding: 36px 24px; }
+        }
+        @media(max-width:500px) {
+            .process-steps { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Aviso de cookies">
+    <p>🍪 Usamos cookies propias. <a href="legal.html#cookies">Política de cookies</a></p>
+    <button id="acceptCookies" class="btn-primary small">Aceptar</button>
+</div>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="logo-text">PUNTO VAQUERO</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks" role="navigation">
+        <a href="tienda.html" onclick="closeMenu()">Tienda</a>
+        <a href="tallas.html" onclick="closeMenu()">Tallas</a>
+        <a href="mayoristas.html" onclick="closeMenu()" style="color:var(--color-gold)">Mayoristas</a>
+        <a href="index.html#testimonios" onclick="closeMenu()">Reseñas</a>
+        <a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="btn-primary small" onclick="closeMenu()">
+            <span aria-hidden="true">📱</span> Contactar
+        </a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="b2b-hero">
+    <div class="container">
+        <span class="section-eyebrow">Para Tiendas y Distribuidores</span>
+        <h1>Vende <em>Punto Vaquero</em><br>en tu tienda</h1>
+        <p>Trabajamos con boutiques de moda, ferias western, tiendas online y distribuidores en toda Europa. Condiciones especiales desde el primer pedido.</p>
+    </div>
+</div>
+
+<main class="b2b-body">
+    <div class="container">
+
+        <!-- BENEFICIOS -->
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <span class="icon">📦</span>
+                <div>
+                    <h3>Pedido mínimo flexible</h3>
+                    <p>Desde 5 unidades por referencia. Perfecto para probar la colección sin arriesgar demasiado stock.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">💰</span>
+                <div>
+                    <h3>Precios de mayorista</h3>
+                    <p>Descuentos por volumen desde el primer pedido. Mejor precio cuanto mayor sea el pedido.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">🚚</span>
+                <div>
+                    <h3>Stock en España</h3>
+                    <p>Entrega en 24-72h desde Madrid a toda la UE. Sin aduanas, sin esperas de meses.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">🤝</span>
+                <div>
+                    <h3>Asesor personal por WhatsApp</h3>
+                    <p>Un contacto directo para gestionar tus pedidos, novedades y reposiciones. Sin burocracia.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">🇲🇽</span>
+                <div>
+                    <h3>Producto auténtico</h3>
+                    <p>Importación directa de artesanos mexicanos. Piel genuina, no imitaciones. Tus clientes lo notan.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">📸</span>
+                <div>
+                    <h3>Material de marketing</h3>
+                    <p>Fotos profesionales y contenido de producto disponible para que puedas vender en tu canal.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA WHATSAPP PRINCIPAL -->
+        <div class="wa-b2b-box">
+            <h2>¿Interesado en distribuir?</h2>
+            <p>Cuéntanos qué tipo de tienda tienes y qué productos te interesan. Te respondemos con una propuesta personalizada en menos de 24h.</p>
+            <a href="https://wa.me/34657681488?text=Hola%21%20Soy%20distribuidor%2Ftienda%20y%20me%20interesa%20trabajar%20con%20Punto%20Vaquero.%20%C2%BFPodemos%20hablar%20de%20condiciones%20mayorista%3F" target="_blank" rel="noopener" class="wa-main-btn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.815-1.161.859-.315.043-.61.087-1.921-.453-1.579-.652-2.584-2.261-2.66-2.361-.077-.101-.637-.847-.637-1.614 0-.767.4-1.144.538-1.289.138-.145.302-.181.402-.181.101 0 .202.004.288.004.086 0 .209-.033.328.253.12.287.411 1.002.448 1.077.037.075.061.162.013.257-.048.095-.072.152-.144.238-.072.086-.151.189-.215.263-.072.083-.148.175-.062.324.086.149.384.634.825 1.03.568.508 1.042.665 1.192.738.149.072.237.062.324-.035.086-.097.375-.436.476-.585.101-.149.201-.124.337-.075.136.049.866.408 1.015.482.149.075.249.112.285.174.037.062.037.359-.124.812z"/></svg>
+                Contactar por WhatsApp
+            </a>
+            <p class="wa-note">Al hacer clic se abrirá WhatsApp con un mensaje ya redactado. Solo envíalo.</p>
+        </div>
+
+        <!-- CÓMO FUNCIONA -->
+        <h2 class="section-title" style="margin-bottom:48px;">Cómo funciona</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Escríbenos</h4>
+                <p>Mándanos un WhatsApp con tu tipo de negocio y los productos que te interesan</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Propuesta</h4>
+                <p>Te enviamos catálogo mayorista con precios y condiciones en menos de 24h</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Primer pedido</h4>
+                <p>Acordamos cantidades, confirmamos el pedido y gestionamos el envío</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h4>Reposición</h4>
+                <p>Cuando vendas, pides más por WhatsApp. Así de simple, sin papeleos.</p>
+            </div>
+        </div>
+
+        <!-- EJEMPLO DE CONVERSACIÓN -->
+        <div class="wa-preview">
+            <h3>💬 ¿Cómo es el proceso? Así de fácil:</h3>
+            <div class="wa-preview-msgs">
+                <div>
+                    <div class="wa-msg">Hola! Tengo una tienda de moda en Barcelona y me interesan las botas vaqueras para mujer y sombreros. ¿Tenéis condiciones para distribuidores?</div>
+                    <p class="wa-msg-label">Tú → Punto Vaquero</p>
+                </div>
+                <div style="align-self:flex-end; text-align:right;">
+                    <div class="wa-msg sent">¡Hola! Claro que sí. Te mandamos el catálogo mayorista ahora mismo. ¿Cuántas unidades por referencia estás pensando? Tenemos desde 5 uds. con precio especial 🤠</div>
+                    <p class="wa-msg-label" style="text-align:right;">Punto Vaquero → Tú</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- BOTÓN FLOTANTE -->
+<a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.815-1.161.859-.315.043-.61.087-1.921-.453-1.579-.652-2.584-2.261-2.66-2.361-.077-.101-.637-.847-.637-1.614 0-.767.4-1.144.538-1.289.138-.145.302-.181.402-.181.101 0 .202.004.288.004.086 0 .209-.033.328.253.12.287.411 1.002.448 1.077.037.075.061.162.013.257-.048.095-.072.152-.144.238-.072.086-.151.189-.215.263-.072.083-.148.175-.062.324.086.149.384.634.825 1.03.568.508 1.042.665 1.192.738.149.072.237.062.324-.035.086-.097.375-.436.476-.585.101-.149.201-.124.337-.075.136.049.866.408 1.015.482.149.075.249.112.285.174.037.062.037.359-.124.812z"/></svg>
+    <span>WhatsApp</span>
+</a>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Punto Vaquero</h3>
+                <p>Moda western auténtica desde México. Stock en España.</p>
+                <div class="footer-social">
+                    <a href="https://www.tiktok.com/@puntovaquero.es" target="_blank" rel="noopener">🎵 TikTok</a>
+                    <a href="https://www.instagram.com/puntovaquero.es" target="_blank" rel="noopener">📸 Instagram</a>
+                    <a href="https://www.facebook.com/puntovaquero.es/" target="_blank" rel="noopener">👍 Facebook</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <a href="index.html">Inicio</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="tallas.html">Guía de tallas</a>
+                <a href="index.html#testimonios">Reseñas</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contacto</h4>
+                <p>Madrid, España</p>
+                <p><a href="mailto:info@puntovaquero.com">info@puntovaquero.com</a></p>
+                <p><a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="wa-link">+34 657 681 488</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Punto Vaquero. Todos los derechos reservados.</p>
+            <div class="footer-legal-links">
+                <a href="legal.html#aviso">Aviso Legal</a><span>·</span>
+                <a href="legal.html#privacidad">Privacidad</a><span>·</span>
+                <a href="legal.html#cookies">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMenu() {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+}
+document.addEventListener('click', e => { if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+(function() {
+    const banner = document.getElementById('cookieBanner');
+    const btn    = document.getElementById('acceptCookies');
+    if (!banner || !btn) return;
+    if (!localStorage.getItem('pv_cookies_ok')) banner.classList.add('visible');
+    btn.addEventListener('click', () => { localStorage.setItem('pv_cookies_ok','1'); banner.classList.remove('visible'); });
+})();
+</script>
+</body>
+</html>
