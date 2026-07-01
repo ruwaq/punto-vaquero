@@ -36,11 +36,16 @@
 
 <nav class="navbar" id="navbar">
     <a href="index.html" class="logo-text">PUNTO VAQUERO</a>
-    <div class="nav-links" id="navLinks">
-        <a href="index.html#coleccion">Colección</a>
-        <a href="index.html#artesania">Artesanía</a>
-        <a href="index.html#mayoristas">Mayoristas</a>
-        <a href="https://wa.me/34657681488" target="_blank" rel="noopener" class="btn-primary small">📱 Contactar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks" role="navigation">
+        <a href="tienda.html" onclick="closeMenu()">Tienda</a>
+        <a href="tallas.html" onclick="closeMenu()">Tallas</a>
+        <a href="mayoristas.html" onclick="closeMenu()">Mayoristas</a>
+        <a href="https://wa.me/message/72XXABZRR7A4G1" target="_blank" rel="noopener" class="btn-primary small" onclick="closeMenu()">
+            <span aria-hidden="true">📱</span> Contactar
+        </a>
     </div>
 </nav>
 
@@ -68,8 +73,8 @@
             <p>En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa que el titular del sitio web <strong>www.puntovaquero.com</strong> es:</p>
             <ul>
                 <li><strong>Denominación comercial:</strong> Punto Vaquero</li>
-                <li><strong>Titular:</strong> [NOMBRE COMPLETO DEL TITULAR — completar]</li>
-                <li><strong>NIF/CIF:</strong> [NIF/CIF — completar]</li>
+                <li><strong>Titular:</strong> Punto Vaquero</li>
+                <li><strong>NIF/CIF:</strong> Pendiente de registro</li>
                 <li><strong>Domicilio:</strong> Madrid, España</li>
                 <li><strong>Email:</strong> <a href="mailto:info@puntovaquero.com">info@puntovaquero.com</a></li>
                 <li><strong>Teléfono/WhatsApp:</strong> +34 657 681 488</li>
@@ -105,8 +110,8 @@
 
             <h3>1. Responsable del tratamiento</h3>
             <ul>
-                <li><strong>Responsable:</strong> [NOMBRE COMPLETO DEL TITULAR — completar]</li>
-                <li><strong>NIF:</strong> [NIF — completar]</li>
+                <li><strong>Responsable:</strong> Punto Vaquero</li>
+                <li><strong>NIF:</strong> Pendiente de registro</li>
                 <li><strong>Email de contacto:</strong> <a href="mailto:info@puntovaquero.com">info@puntovaquero.com</a></li>
             </ul>
 
@@ -241,9 +246,24 @@
 </footer>
 
 <script>
-window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
+// Hamburger
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMenu() {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+}
+document.addEventListener('click', e => { if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
 </script>
 
 </body>
